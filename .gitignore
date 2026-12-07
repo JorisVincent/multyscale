@@ -1,18 +1,20 @@
 
 __pycache__/
+*.pyc
 .pytest_cache/
+uv.lock
 
+
+# Project specific
+multyscale.egg-info/
+docs/_build/
+test/odog_matlab.mat
+
+
+# Editors / IDEs
 .vscode/
-
 # ignore .swp files from vim
 *.sw?
-
 # ignore .idea/ directory from pycharm
 .idea/
 
-*.pyc
-
-multyscale.egg-info/
-
-docs/_build/
-test/odog_matlab.mat

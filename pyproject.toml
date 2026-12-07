@@ -16,15 +16,17 @@ keywords = [
 ]
 
 license = { file = "LICENSE" }
-maintainers = [{ name = "Joris Vincent", email = "joris.vincent@tu-berlin.de" }]
-version = "0.2.0"
+maintainers = [{ name = "Joris Vincent", email = "j.vincent@uu.nl" }]
+version = "0.3.0"
 
-requires-python = ">=3.8"
-dependencies = ["numpy", "scipy", "matplotlib", "Pillow"]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]
 
-[project.optional-dependencies]
-dev = ["pytest", "black", "pyupgrade", "flake8"]
+[dependency-groups]
+test = ["pytest"]
 docs = [
+    "matplotlib",
+     "Pillow",
     "Sphinx",
     "sphinx-autodoc-typehints",
     "sphinx-rtd-theme",
@@ -54,6 +56,7 @@ docs = [
     "rstcheck",
     "widgetsnbextension",
 ]
+dev = ["ruff", "pyupgrade", {include-group = "test"}, {include-group = "docs"}]
 
 [project.urls]
 repository = "https://github.com/computational-psychology/stimupy.git"
@@ -91,14 +94,8 @@ type = "gitlab"
 # [tool.semantic_release.publish]
 # upload_to_vcs_release = true # upload sdist, wheel to release-tag
 
-
-[tool.black]
+[tool.ruff]
 line-length = 99
-target-version = ["py311"]
-
-[tool.isort]
-profile = "black"
-line_length = 99
 
 [tool.codespell]
 skip = "./docs/_build/*,*.ipynb"
